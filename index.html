@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Birthday Mode 🎂</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: radial-gradient(circle at top, #1b1f3a, #0b0f1a);
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+  overflow: hidden;
+}
+
+.card {
+  width: 100%;
+  max-width: 650px;
+  background: rgba(255,255,255,0.06);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 25px;
+  text-align: center;
+  position: relative;
+}
+
+.q {
+  position: relative;
+  padding-top: 10px;
+}
+
+.title {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+button {
+  margin: 10px;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 500;
+  transition: 0.2s ease;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+.yes {
+  background: linear-gradient(135deg, #ffd700, #ffb700);
+  color: black;
+}
+
+.no {
+  background: linear-gradient(135deg, #6a5acd, #4b3ca7);
+  color: white;
+}
+
+.back {
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  font-size: 12px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.12);
+  color: white;
+}
+
+.hidden { display: none; }
+
+/* 💥 FIXED ANSWER POSITION */
+.answer {
+  position: fixed;
+  left: 50%;
+  top: 60%;
+  transform: translate(-50%, -50%);
+  font-size: 18px;
+  color: #ffd700;
+  text-align: center;
+  background: rgba(0,0,0,0.45);
+  padding: 12px 18px;
+  border-radius: 12px;
+  z-index: 999;
+  animation: pop 0.2s ease;
+}
+
+@keyframes pop {
+  0% { transform: translate(-50%, -50%) scale(0.6); opacity: 0; }
+  100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+}
+
+#result {
+  font-size: 28px;
+  font-weight: 700;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+  <div id="q1" class="q">
+    <div class="title">So… birthday boy, are we sticking with APRIL 29th or going back to your ‘January theory’? 😏🎂</div>
+    <button class="yes" onclick="next(1,'yes')">Haa 💛</button>
+    <button class="no" onclick="next(1,'no')">Na 😏</button>
+  </div>
+
+  <div id="q2" class="q hidden">
+    <div class="title">On your birthday… if we ever travel together, are we flying or sticking to road trips like we always imagine? 😏✈️🎂</div>
+    <button class="yes" onclick="next(2,'yes')">Haa 💛</button>
+    <button class="no" onclick="next(2,'no')">Na 😏</button>
+    <button class="back" onclick="back(2)">⬅</button>
+  </div>
+
+  <div id="q3" class="q hidden">
+    <div class="title">If one night ends with us under the stars on your birthday… what do you think you’ll wish for? 🌌🎂</div>
+    <button class="yes" onclick="next(3,'yes')">Haa 💛</button>
+    <button class="no" onclick="next(3,'no')">Na 😏</button>
+    <button class="back" onclick="back(3)">⬅</button>
+  </div>
+
+  <div id="q4" class="q hidden">
+    <div class="title">If I woke you up at 12 with cake, chaos, and maybe crackers 👀🎂🎆… would you like it or fight me?</div>
+    <button class="yes" onclick="next(4,'yes')">Haa 💛</button>
+    <button class="no" onclick="next(4,'no')">Na 😏</button>
+    <button class="back" onclick="back(4)">⬅</button>
+  </div>
+
+  <div id="q5" class="q hidden">
+    <div class="title">After we finally clear CA… what’s the first thing you want us to do together? 🎉</div>
+    <button class="yes" onclick="next(5,'yes')">Haa 💛</button>
+    <button class="no" onclick="next(5,'no')">Na 😏</button>
+    <button class="back" onclick="back(5)">⬅</button>
+  </div>
+
+  <div id="q6" class="q hidden">
+    <div class="title">This year was really rough… so are we slowly bringing back your happiest version together or what? 😏</div>
+    <button class="yes" onclick="next(6,'yes')">Haa 💛</button>
+    <button class="no" onclick="next(6,'no')">Na 😏</button>
+    <button class="back" onclick="back(6)">⬅</button>
+  </div>
+
+  <div id="q7" class="q hidden">
+    <div class="title">Agami birthday ta ki amar sathe real life-e celebrate korba naki? 😏</div>
+    <button class="yes" onclick="next(7,'yes')">Haa 💛</button>
+    <button class="no" onclick="next(7,'no')">Na 😏</button>
+    <button class="back" onclick="back(7)">⬅</button>
+  </div>
+
+  <div id="q8" class="q hidden">
+    <div class="title">What would your perfect birthday actually look like? 🎆</div>
+    <button class="yes" onclick="next(8,'yes')">Haa 💛</button>
+    <button class="no" onclick="next(8,'no')">Na 😏</button>
+    <button class="back" onclick="back(8)">⬅</button>
+  </div>
+
+  <div id="q9" class="q hidden">
+    <div class="title">You’ve never really celebrated birthdays properly… but what about this year? 🎂</div>
+    <button class="yes" onclick="next(9,'yes')">Haa 💛</button>
+    <button class="no" onclick="next(9,'no')">Na 😏</button>
+    <button class="back" onclick="back(9)">⬅</button>
+  </div>
+
+</div>
+
+<script>
+const answers = {
+  1:{yes:"HAPPY BIRTHDAYYYY 🎉", no:"January again 😭"},
+  2:{yes:"wow 👀", no:"Ei Path Jodi Na Shes Hoy 🎶"},
+  3:{yes:"pls don’t ask me to sing 😭", no:"I’ll make one for you 😌"},
+  4:{yes:"AYYO I KNEW IT 😭🎉", no:"I’m still doing it 😌"},
+  5:{yes:"ROAD TRIP TO NEPAL 🚗💛", no:"no escape 😏"},
+  6:{yes:"that’s my boy 🥺", no:"I’m not giving up 😌"},
+  7:{yes:"AYYODAA 😭🎉💛", no:"wrong answer 😏"},
+  8:{yes:"with whiskey 🍻", no:"Mango Cheesecake 😌💛"},
+  9:{yes:"i tried my best 😭", no:"AYYODAA 😭"}
+};
+
+function next(q, choice){
+  document.getElementById("q"+q).classList.add("hidden");
+
+  let ans = document.createElement("div");
+  ans.className = "answer";
+  ans.innerText = answers[q][choice];
+  document.body.appendChild(ans);
+
+  setTimeout(()=>{
+    ans.remove();
+    let nextQ = document.getElementById("q"+(q+1));
+    if(nextQ){
+      nextQ.classList.remove("hidden");
+    }
+  }, 1200);
+}
+
+function back(q){
+  document.getElementById("q"+q).classList.add("hidden");
+  document.getElementById("q"+(q-1)).classList.remove("hidden");
+}
+</script>
+
+</body>
+</html>
